@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="押岡代表の似顔絵イラスト">
+  <defs>
+    <clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <!-- 背景 -->
+    <rect width="200" height="200" fill="#e3f3fb"/>
+    <circle cx="100" cy="100" r="88" fill="#d3ecf8"/>
+
+    <!-- 体（カーディガン・シャツ） -->
+    <path d="M28 210 C32 168 58 150 100 148 C142 150 168 168 172 210 Z" fill="#7a8f6a"/>
+    <path d="M84 150 L100 182 L116 150 Z" fill="#ffffff"/>
+    <path d="M84 150 L93 166 L80 172 Z M116 150 L107 166 L120 172 Z" fill="#f2f2f2" stroke="#d8d8d8" stroke-width="1"/>
+    <path d="M100 182 L100 210" stroke="#61744f" stroke-width="2"/>
+    <circle cx="100" cy="192" r="2.2" fill="#e9dcc4"/>
+
+    <!-- 首 -->
+    <path d="M88 128 L88 152 Q100 160 112 152 L112 128 Z" fill="#e9b996"/>
+
+    <!-- 耳 -->
+    <ellipse cx="67" cy="96" rx="7" ry="11" fill="#efc3a2"/>
+    <ellipse cx="133" cy="96" rx="7" ry="11" fill="#efc3a2"/>
+    <path d="M66 91 q3 5 0 10" stroke="#d9a07c" stroke-width="1.6" fill="none"/>
+    <path d="M134 91 q-3 5 0 10" stroke="#d9a07c" stroke-width="1.6" fill="none"/>
+
+    <!-- 顔（細面） -->
+    <path d="M70 84 C70 54 84 42 100 42 C116 42 130 54 130 84 C130 112 120 136 100 140 C80 136 70 112 70 84 Z" fill="#f5cdac"/>
+
+    <!-- 髪（ごま塩の短髪、横分け） -->
+    <path d="M69 92 C64 62 70 42 88 36 C97 33 108 33 116 37 C132 45 136 66 131 92 C129 80 128 72 125 66 C121 60 114 58 104 60 C96 61 88 64 82 61 C78 59 76 64 74 70 C72 76 70 84 69 92 Z" fill="#8a8f96"/>
+    <path d="M82 61 C90 54 100 48 112 47 C120 47 126 52 128 58" stroke="#b9bdc2" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M84 52 C92 44 104 41 114 43" stroke="#a9aeb4" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M72 86 C71 76 72 70 75 66" stroke="#b9bdc2" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M128 86 C129 76 128 70 126 66" stroke="#b9bdc2" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+    <!-- 眉 -->
+    <path d="M78 80 q8 -5 16 -1" stroke="#5f6369" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M106 79 q8 -4 16 1" stroke="#5f6369" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+
+    <!-- 目（やさしい笑い目） -->
+    <path d="M80 92 q6 -5 12 0" stroke="#3b3330" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M108 92 q6 -5 12 0" stroke="#3b3330" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+
+    <!-- 眼鏡 -->
+    <rect x="74" y="82" width="23" height="18" rx="6" fill="#ffffff" fill-opacity=".22" stroke="#4a4f57" stroke-width="2.6"/>
+    <rect x="103" y="82" width="23" height="18" rx="6" fill="#ffffff" fill-opacity=".22" stroke="#4a4f57" stroke-width="2.6"/>
+    <path d="M97 89 q3 -3 6 0" stroke="#4a4f57" stroke-width="2.4" fill="none"/>
+    <path d="M74 88 L66 86 M126 88 L134 86" stroke="#4a4f57" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- 鼻 -->
+    <path d="M100 98 q-4 10 -2 14 q3 2 6 0" stroke="#d9a07c" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+    <!-- ほうれい線・ほお -->
+    <path d="M87 113 q-3 5 -1 10" stroke="#e8b493" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <path d="M113 113 q3 5 1 10" stroke="#e8b493" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="82" cy="108" rx="6" ry="3.5" fill="#f2a48c" opacity=".35"/>
+    <ellipse cx="118" cy="108" rx="6" ry="3.5" fill="#f2a48c" opacity=".35"/>
+
+    <!-- 口（にっこり） -->
+    <path d="M90 122 q10 8 20 0" stroke="#a5584a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

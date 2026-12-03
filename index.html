@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北福祉会館 こどものひろば｜夏休み・冬休み 子どもたちの安心できる居場所</title>
+<meta name="description" content="北海道美唄市・北福祉会館運営協議会の自主事業「こどものひろば」。長期休業中に、宿題をしたり遊んだり、一人ひとりが自分らしく過ごせる地域の居場所です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#eaf7fc;
+    --sky-mid:#cdeaf6;
+    --sky-deep:#a9d9ee;
+    --grass:#7cb342;
+    --grass-deep:#4f8a2f;
+    --leaf:#9ccc65;
+    --sun:#ffb03a;
+    --sun-soft:#ffd27a;
+    --blue:#3f96c9;
+    --blue-deep:#2b7aa8;
+    --pink:#ef88a3;
+    --pink-soft:#fbd6df;
+    --cream:#fffdf6;
+    --card:#ffffff;
+    --ink:#38473a;
+    --ink-soft:#63735f;
+    --line:#e6efe0;
+    --shadow:0 14px 34px -18px rgba(58,90,45,.32);
+    --radius:22px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+
+  body{
+    font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.disp{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;line-height:1.4}
+
+  a{color:inherit}
+  img{max-width:100%;display:block}
+
+  .wrap{width:min(1080px,92vw);margin-inline:auto}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,253,246,.72);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s, box-shadow .3s;
+  }
+  .nav.scrolled{border-color:var(--line);box-shadow:0 6px 20px -16px rgba(58,90,45,.5)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem 0}
+  .brand{display:flex;align-items:center;gap:.55rem;font-family:"Zen Maru Gothic";font-weight:900;font-size:1.06rem;color:var(--grass-deep)}
+  .brand .badge{width:34px;height:34px;flex:0 0 34px}
+  .nav-links{display:flex;gap:.3rem;align-items:center}
+  .nav-links a{
+    text-decoration:none;font-weight:700;font-size:.86rem;color:var(--ink-soft);
+    padding:.45rem .7rem;border-radius:999px;transition:background .2s,color .2s;
+  }
+  .nav-links a:hover{background:#eef6e6;color:var(--grass-deep)}
+  .nav-links a.cta{background:var(--sun);color:#fff;box-shadow:0 8px 16px -8px rgba(255,160,40,.8)}
+  .nav-links a.cta:hover{background:#f79a1f;color:#fff}
+  .menu-btn{display:none;background:none;border:0;cursor:pointer;padding:.4rem;color:var(--grass-deep)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(#eaf7fc 0%,#d7effa 46%,#cdeaf6 60%);
+    padding:3.2rem 0 0;
+    text-align:center;
+  }
+  .sun{position:absolute;top:38px;left:7%;width:88px;height:88px;animation:pulse 6s ease-in-out infinite}
+  .cloud{position:absolute;opacity:.9;animation:drift linear infinite}
+  .cloud.c1{top:60px;width:120px;animation-duration:46s}
+  .cloud.c2{top:130px;width:84px;opacity:.75;animation-duration:64s;animation-delay:-20s}
+  .cloud.c3{top:34px;right:8%;width:100px;opacity:.8;animation-duration:56s;animation-delay:-8s}
+  @keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(112vw)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+  .hero-inner{position:relative;z-index:3;padding-bottom:2.2rem}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.4rem;
+    background:#fff;color:var(--blue-deep);font-weight:700;font-size:.82rem;
+    padding:.35rem .95rem;border-radius:999px;box-shadow:var(--shadow);margin-bottom:1.1rem;
+  }
+  .hero h1{font-size:clamp(2.2rem,7vw,4rem);color:var(--grass-deep);letter-spacing:.01em}
+  .hero h1 .k1{color:var(--pink)}
+  .hero h1 .k2{color:var(--blue)}
+  .hero h1 .k3{color:var(--sun)}
+  .ribbon{
+    display:inline-block;margin-top:1rem;
+    background:var(--blue);color:#fff;font-family:"Zen Maru Gothic";font-weight:700;
+    padding:.5rem 1.4rem;border-radius:999px;font-size:clamp(.95rem,2.6vw,1.15rem);
+    box-shadow:0 12px 22px -12px rgba(63,150,201,.9);
+  }
+  .hero p.lead{max-width:34rem;margin:1.5rem auto 0;color:var(--ink);font-size:1.02rem}
+  .hero-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.7rem}
+  .btn{
+    text-decoration:none;font-family:"Zen Maru Gothic";font-weight:700;
+    padding:.85rem 1.7rem;border-radius:999px;font-size:1rem;
+    transition:transform .18s ease, box-shadow .18s ease;display:inline-flex;align-items:center;gap:.5rem;
+  }
+  .btn:hover{transform:translateY(-3px)}
+  .btn-primary{background:var(--pink);color:#fff;box-shadow:0 12px 22px -10px rgba(230,90,120,.8)}
+  .btn-ghost{background:#fff;color:var(--grass-deep);box-shadow:var(--shadow)}
+
+  .ground{position:relative;z-index:2;height:70px;margin-top:-20px}
+  .ground svg{display:block;width:100%;height:100%}
+
+  /* ---------- section base ---------- */
+  .section{padding:4rem 0}
+  .section.tint{background:#f4faee}
+  .section.sky{background:linear-gradient(#f2fbfe,#eaf7fc)}
+  .sec-head{text-align:center;margin-bottom:2.4rem}
+  .kicker{display:inline-block;font-weight:700;color:var(--blue);font-size:.82rem;letter-spacing:.14em;margin-bottom:.5rem}
+  .sec-head h2{font-size:clamp(1.5rem,4.4vw,2.15rem);color:var(--grass-deep)}
+  .sec-head p{color:var(--ink-soft);margin-top:.6rem;max-width:38rem;margin-inline:auto}
+
+  /* ---------- 冬休みチラシ ---------- */
+  .flyer{max-width:560px;margin:0 auto;background:#fff;border-radius:var(--radius);padding:.8rem;box-shadow:var(--shadow)}
+  .flyer a{display:block}
+  .flyer img{display:block;width:100%;height:auto;border-radius:14px}
+  /* ---------- 写真 ---------- */
+  .kaikan{max-width:640px;margin:2.2rem auto 0;position:relative}
+  .kaikan img{display:block;width:100%;height:auto;border-radius:var(--radius);border:6px solid #fff;box-shadow:var(--shadow)}
+  .kaikan figcaption{position:absolute;left:50%;bottom:-1.1rem;transform:translateX(-50%);white-space:nowrap;
+    background:var(--grass);color:#fff;font-family:"Zen Maru Gothic";font-weight:900;font-size:.95rem;
+    padding:.45rem 1.3rem;border-radius:999px;box-shadow:0 8px 16px -8px rgba(58,90,45,.7)}
+  .nanohana{position:relative;margin:0}
+  .nanohana img{display:block;width:100%;height:clamp(220px,42vw,460px);object-fit:cover}
+  .nanohana figcaption{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;
+    background:rgba(255,255,255,.9);color:var(--ink);font-family:"Zen Maru Gothic";font-weight:900;font-size:clamp(1rem,2.6vw,1.35rem);
+    padding:.6rem 1.5rem;border-radius:999px;box-shadow:var(--shadow)}
+
+  /* ---------- 協賛企業 ---------- */
+  .sponsors{margin-top:2.6rem;text-align:center}
+  .sponsors h3{font-size:1.4rem;color:var(--grass-deep);margin-bottom:.4rem}
+  .sponsors .thanks{color:var(--ink-soft);font-size:.92rem;margin-bottom:1.4rem}
+  .sp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;max-width:640px;margin:0 auto}
+  .sp{border-radius:18px;padding:1.1rem .8rem;border:2px solid}
+  .sp .tier{display:inline-block;color:#fff;font-size:.75rem;font-weight:700;border-radius:999px;padding:.15rem .8rem;margin-bottom:.5rem}
+  .sp .nm{font-family:"Zen Maru Gothic";font-weight:900;font-size:1.1rem;color:var(--ink)}
+  .sp.gold{background:#fff7df;border-color:#d4a72c}.sp.gold .tier{background:#c4951c}
+  .sp.silver{background:#f1f3f6;border-color:#9aa3ae}.sp.silver .tier{background:#7d8792}
+  .sponsors .wanted{margin-top:1.2rem;font-size:.92rem;color:var(--ink-soft)}
+  .sponsors .wanted a{color:var(--blue-deep);font-weight:700}
+  .flyer .hint{text-align:center;color:var(--blue-deep);font-size:.85rem;font-weight:700;margin:.6rem 0 .1rem}
+
+  .leaf-rule{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:.7rem auto 0}
+  .leaf-rule span{height:2px;width:40px;background:var(--leaf);border-radius:2px;opacity:.6}
+
+  /* ---------- 願い ---------- */
+  .wish{display:grid;grid-template-columns:auto 1fr;gap:1.8rem;align-items:center;
+    background:var(--card);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .wish .avatar{width:120px;height:120px;border-radius:50%;background:linear-gradient(#eaf7fc,#d7effa);
+    display:grid;place-items:center;flex:0 0 120px;border:4px solid #fff;box-shadow:var(--shadow)}
+  .wish .role{font-size:.82rem;color:var(--ink-soft);font-weight:700}
+  .wish .name{font-family:"Zen Maru Gothic";font-weight:700;font-size:1.15rem;color:var(--grass-deep);margin-bottom:.7rem}
+  .wish blockquote{font-size:1rem;line-height:1.95}
+  .origin{margin-top:1.4rem;text-align:center;color:var(--ink-soft);font-size:.9rem}
+  .origin b{color:var(--grass-deep)}
+
+  /* ---------- welcome cards ---------- */
+  .grid{display:grid;gap:1.1rem}
+  .g-welcome{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .wcard{
+    background:var(--card);border-radius:18px;padding:1.3rem 1.2rem;border:1px solid var(--line);
+    display:flex;gap:.75rem;align-items:flex-start;box-shadow:0 8px 20px -16px rgba(58,90,45,.4);
+    transition:transform .2s,box-shadow .2s;
+  }
+  .wcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .wcard .check{flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:var(--leaf);
+    display:grid;place-items:center;color:#fff;margin-top:.15rem}
+  .wcard p{font-weight:500}
+
+  /* ---------- values ---------- */
+  .g-values{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .vcard{border-radius:20px;padding:1.6rem 1.3rem;text-align:center;border:1px solid rgba(0,0,0,.03)}
+  .vcard .vicon{width:56px;height:56px;margin:0 auto .8rem;border-radius:50%;display:grid;place-items:center;background:#fff}
+  .vcard h3{font-size:1.2rem;margin-bottom:.4rem}
+  .vcard p{font-size:.9rem;color:var(--ink-soft)}
+  .v1{background:#eef6e4}.v1 h3{color:var(--grass-deep)}
+  .v2{background:#e5f3fb}.v2 h3{color:var(--blue-deep)}
+  .v3{background:#fff2e0}.v3 h3{color:#d98a1e}
+  .v4{background:#fce7ec}.v4 h3{color:var(--pink)}
+
+  .note-band{
+    margin-top:2rem;background:#fff7e2;border:1.5px dashed #f0c65a;border-radius:18px;
+    padding:1.3rem 1.5rem;text-align:center;font-family:"Zen Maru Gothic";font-weight:700;color:#9a6a12;
+  }
+  .note-band small{display:block;font-family:"Zen Kaku Gothic New";font-weight:400;color:var(--ink-soft);margin-top:.3rem;font-size:.88rem}
+
+  /* ---------- activities ---------- */
+  .act-top{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin-bottom:1.4rem}
+  .season{border-radius:20px;padding:1.6rem;color:#fff;position:relative;overflow:hidden}
+  .season .days{font-family:"Zen Maru Gothic";font-weight:900;font-size:1.05rem;background:rgba(255,255,255,.25);
+    display:inline-block;padding:.15rem .8rem;border-radius:999px;margin-top:.5rem}
+  .season h3{font-size:1.5rem}
+  .summer{background:linear-gradient(135deg,#ffb03a,#ff9330)}
+  .winter{background:linear-gradient(135deg,#5aa9d6,#3f8bc0)}
+  .season .emo{position:absolute;right:-6px;bottom:-10px;font-size:4.4rem;opacity:.35}
+
+  .act-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem}
+  .act-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;
+    display:flex;gap:.6rem;align-items:center;font-weight:500}
+  .act-item .dot{width:12px;height:12px;border-radius:50%;background:var(--leaf);flex:0 0 12px}
+
+  /* ---------- team ---------- */
+  .g-team{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .tcard{background:var(--card);border-radius:20px;padding:1.7rem 1.4rem;text-align:center;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .tcard .tface{width:80px;height:80px;border-radius:50%;margin:0 auto .9rem;display:grid;place-items:center;background:linear-gradient(#eef6e4,#e0efd0)}
+  .face-img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+  .wish .avatar{overflow:hidden}
+  .tcard .tface{overflow:hidden}
+  .tcard .trole{font-size:.8rem;font-weight:700;color:var(--blue);letter-spacing:.06em}
+  .tcard h3{font-size:1.25rem;color:var(--grass-deep);margin:.15rem 0 .7rem}
+  .tcard p{font-size:.9rem;color:var(--ink-soft)}
+
+  .partners{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:2rem}
+  .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.55rem 1.1rem;font-size:.9rem;font-weight:500;box-shadow:0 6px 16px -14px rgba(0,0,0,.4)}
+  .partners-lead{text-align:center;color:var(--ink-soft);font-size:.9rem;margin-top:.4rem}
+
+  /* ---------- support ---------- */
+  .support{background:linear-gradient(#fff4ea,#ffeede)}
+  .sup-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:1.4rem;align-items:stretch}
+  .panel{background:var(--card);border-radius:var(--radius);padding:1.9rem;border:1px solid #f4e2cf;box-shadow:var(--shadow)}
+  .donate .amt{display:flex;align-items:baseline;gap:.4rem;margin:.4rem 0 1rem}
+  .donate .amt .n{font-family:"Zen Maru Gothic";font-weight:900;font-size:3rem;color:var(--pink);line-height:1}
+  .donate .amt .u{font-weight:700;color:var(--ink-soft)}
+  .use-list{list-style:none;display:grid;gap:.5rem;margin-top:.4rem}
+  .use-list li{display:flex;gap:.55rem;align-items:center;font-size:.94rem}
+  .use-list li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--pink);flex:0 0 9px}
+  .panel h3{color:var(--grass-deep);font-size:1.3rem;margin-bottom:.3rem}
+  .panel .tagline{color:#d98a1e;font-weight:700;margin-bottom:1rem}
+
+  .sup-ways{list-style:none;display:grid;gap:.6rem}
+  .sup-ways li{display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem;background:#fff8f0;border-radius:12px;padding:.6rem .8rem}
+  .sup-ways li .hi{color:var(--pink);flex:0 0 auto;margin-top:.15rem}
+  .anyone{text-align:center;margin-top:1rem;font-weight:700;color:var(--grass-deep)}
+
+  /* funding equation */
+  .funding{margin-top:1.4rem;background:var(--card);border-radius:var(--radius);padding:1.7rem;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .funding h3{text-align:center;color:var(--grass-deep);margin-bottom:1.2rem;font-size:1.25rem}
+  .eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem}
+  .fsrc{background:#f4faee;border:1px solid var(--line);border-radius:16px;padding:.9rem .8rem;width:118px;text-align:center}
+  .fsrc .fi{font-size:1.7rem;line-height:1}
+  .fsrc small{display:block;font-size:.78rem;color:var(--ink-soft);margin-top:.35rem;font-weight:500}
+  .op{font-family:"Zen Maru Gothic";font-weight:900;font-size:1.4rem;color:var(--leaf)}
+  .fresult{background:linear-gradient(135deg,#7cb342,#4f8a2f);color:#fff;border-radius:16px;padding:1rem;width:150px;text-align:center;box-shadow:0 12px 22px -12px rgba(80,140,40,.9)}
+  .fresult b{font-family:"Zen Maru Gothic";font-size:1rem;display:block}
+  .fresult small{font-size:.76rem;opacity:.92}
+
+  /* ---------- contact ---------- */
+  .contact{background:linear-gradient(#f2fbfe,#e6f5fb)}
+  .cbox{background:var(--card);border-radius:var(--radius);padding:2.2rem;box-shadow:var(--shadow);border:1px solid var(--line);text-align:center;max-width:640px;margin-inline:auto}
+  .cbox .office{font-weight:700;color:var(--ink-soft);font-size:.92rem}
+  .cbox .cname{font-family:"Zen Maru Gothic";font-weight:700;font-size:1.3rem;color:var(--grass-deep);margin:.2rem 0 1.2rem}
+  .cmeans{display:flex;flex-direction:column;gap:.7rem;align-items:center}
+  .cmeans a{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-family:"Zen Maru Gothic";font-weight:700;
+    font-size:1.15rem;color:var(--blue-deep);background:#eef7fc;padding:.7rem 1.5rem;border-radius:999px;transition:transform .18s}
+  .cmeans a:hover{transform:translateY(-3px)}
+  .cmeans a.mail{color:var(--pink);background:#fdeef2;font-size:1rem}
+
+  .approach{margin-top:1.6rem;background:#eef6e4;border-radius:16px;padding:1rem 1.3rem;color:var(--grass-deep);font-size:.9rem;text-align:center;max-width:640px;margin-inline:auto}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--grass-deep);color:#eaf3e2;text-align:center;padding:2.6rem 1rem 2rem}
+  footer .fbrand{font-family:"Zen Maru Gothic";font-weight:900;font-size:1.2rem;margin-bottom:.5rem}
+  footer .fmeta{font-size:.85rem;opacity:.85;line-height:1.8}
+  footer .fmeta b{color:#fff}
+  footer .credit{margin:1.8rem auto 0;display:inline-block;background:#fff;border-radius:16px;padding:1rem 1.6rem .9rem;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+  footer .credit img{display:block;width:200px;max-width:100%;height:auto;margin:0 auto}
+  footer .credit p{margin:.6rem 0 0;color:var(--ink);font-size:.85rem;font-weight:700}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:760px){
+    .nav-links{position:fixed;inset:0 0 auto 0;top:56px;flex-direction:column;align-items:stretch;
+      background:rgba(255,253,246,.98);backdrop-filter:blur(12px);padding:.8rem;gap:.3rem;
+      border-bottom:1px solid var(--line);transform:translateY(-140%);transition:transform .3s;box-shadow:var(--shadow)}
+    .nav-links.open{transform:none}
+    .nav-links a{padding:.8rem 1rem;font-size:1rem}
+    .menu-btn{display:block}
+    .wish{grid-template-columns:1fr;text-align:center;justify-items:center}
+    .act-top{grid-template-columns:1fr}
+    .sup-grid{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" style="text-decoration:none">
+      <svg class="badge" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#eaf7fc"/><circle cx="20" cy="18" r="8" fill="#ffb03a"/><path d="M8 30q5-7 12-7t12 7" fill="#7cb342"/></svg>
+      こどものひろば
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="メニュー" aria-expanded="false">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#winter">冬休み</a>
+      <a href="#about">ひろばについて</a>
+      <a href="#values">大切にしていること</a>
+      <a href="#activities">活動内容</a>
+      <a href="#team">運営</a>
+      <a href="#support" class="cta">応援する</a>
+      <a href="#contact">お問い合わせ</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <svg class="sun" viewBox="0 0 100 100" aria-hidden="true">
+    <g fill="#ffb03a"><circle cx="50" cy="50" r="24"/>
+    <g stroke="#ffb03a" stroke-width="6" stroke-linecap="round">
+      <line x1="50" y1="6" x2="50" y2="18"/><line x1="50" y1="82" x2="50" y2="94"/>
+      <line x1="6" y1="50" x2="18" y2="50"/><line x1="82" y1="50" x2="94" y2="50"/>
+      <line x1="18" y1="18" x2="27" y2="27"/><line x1="73" y1="73" x2="82" y2="82"/>
+      <line x1="82" y1="18" x2="73" y2="27"/><line x1="27" y1="73" x2="18" y2="82"/>
+    </g></g>
+  </svg>
+  <svg class="cloud c1" viewBox="0 0 120 60" aria-hidden="true"><g fill="#fff"><ellipse cx="40" cy="38" rx="34" ry="20"/><ellipse cx="72" cy="34" rx="26" ry="22"/><ellipse cx="92" cy="42" rx="20" ry="15"/></g></svg>
+  <svg class="cloud c2" viewBox="0 0 120 60" aria-hidden="true"><g fill="#fff"><ellipse cx="40" cy="38" rx="34" ry="20"/><ellipse cx="72" cy="34" rx="26" ry="22"/><ellipse cx="92" cy="42" rx="20" ry="15"/></g></svg>
+  <svg class="cloud c3" viewBox="0 0 120 60" aria-hidden="true"><g fill="#fff"><ellipse cx="40" cy="38" rx="34" ry="20"/><ellipse cx="72" cy="34" rx="26" ry="22"/><ellipse cx="92" cy="42" rx="20" ry="15"/></g></svg>
+
+  <div class="wrap hero-inner">
+    <span class="eyebrow">🌱 北海道美唄市・北福祉会館運営協議会 自主事業</span>
+    <h1>北福祉会館<br><span class="k1">こ</span><span class="k2">ど</span>も<span class="k3">の</span>ひろば</h1>
+    <span class="ribbon">夏休み・冬休み　子どもたちの安心できる居場所</span>
+    <p class="lead">長期休業中、子どもたちが「ここにいていいんだ」と思える場所を。宿題をしたり、遊んだり、おしゃべりをしたり。一人ひとりが自分らしく過ごせる時間を、地域みんなで見守ります。</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="#support">💛 このひろばを応援する</a>
+      <a class="btn btn-ghost" href="#about">どんな場所？</a>
+    </div>
+    <figure class="kaikan">
+      <img src="kaikan.jpg" alt="青空の下の北福祉会館の外観">
+      <figcaption>ここが 北福祉会館 です</figcaption>
+    </figure>
+  </div>
+
+  <div class="ground">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,40 C240,10 480,60 720,40 C960,20 1200,60 1440,35 L1440,70 L0,70 Z" fill="#7cb342"/>
+      <path d="M0,52 C300,30 560,68 820,50 C1080,34 1260,64 1440,50 L1440,70 L0,70 Z" fill="#63a233"/>
+    </svg>
+  </div>
+</header>
+
+<!-- 冬休みチラシ -->
+<section class="section sky" id="winter">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">WINTER</span>
+      <h2>冬休みこどものひろば</h2>
+      <p>2027年1月5日（火）〜1月14日（木）の10日間、9:00〜15:00。土日祝も実施予定です。小学生・中学生のみなさん、出入り自由です。</p>
+    </div>
+    <div class="flyer reveal">
+      <a href="fuyu-chirashi.jpg" target="_blank" rel="noopener">
+        <img src="fuyu-chirashi.jpg" alt="冬休みこどものひろばのチラシ。2027年1月5日から14日まで、北福祉会館で開催。1月5日 新春ババ抜き大会、1月9日 餅つき、1月10日 石炭ストーブで焼きいも（会館前の駐車場）、1月11日 手作り紙芝居。" loading="lazy">
+      </a>
+      <p class="hint">画像を押すと大きく表示します</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / 願い -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">OUR WISH</span>
+      <h2>私たちの願い</h2>
+      <div class="leaf-rule"><span></span>🍃<span></span></div>
+    </div>
+    <div class="wish reveal">
+      <div class="avatar">
+        <img src="oshioka.svg" alt="押岡代表の似顔絵イラスト" class="face-img">
+      </div>
+      <div>
+        <div class="role">代表（元教員）</div>
+        <div class="name">押岡 輝男</div>
+        <blockquote>長期休業中、子どもたちが安心して過ごせる居場所が地域にはまだまだ足りない——そう感じてきました。学校で子どもたちと向き合ってきた経験を生かし、地域のみなさんの力を合わせて、子どもたちの笑顔があふれる居場所をつくっていきたいと願っています。北福祉会館を、子どもから高齢者まで地域に親しまれる施設にしていきます。</blockquote>
+      </div>
+    </div>
+    <p class="origin">この活動は <b>北福祉会館運営協議会</b> の自主事業として、地域みんなで育てる「子どもの居場所」づくりに取り組んでいます。</p>
+  </div>
+</section>
+
+<!-- WELCOME -->
+<section class="section tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">WELCOME</span>
+      <h2>こんなお子さんを歓迎します</h2>
+      <p>学習塾でも学童保育でもありません。だれでも、ふらっと来ていい地域の居場所です。</p>
+    </div>
+    <div class="grid g-welcome">
+      <div class="wcard reveal"><span class="check">✓</span><p>家で一人で過ごすことが多い</p></div>
+      <div class="wcard reveal"><span class="check">✓</span><p>学童保育を利用していない</p></div>
+      <div class="wcard reveal"><span class="check">✓</span><p>宿題をする場所がほしい</p></div>
+      <div class="wcard reveal"><span class="check">✓</span><p>友達と遊びたい</p></div>
+      <div class="wcard reveal"><span class="check">✓</span><p>地域の大人と交流したい</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section" id="values">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">OUR PROMISE</span>
+      <h2>大切にしていること</h2>
+      <div class="leaf-rule"><span></span>🌼<span></span></div>
+    </div>
+    <div class="grid g-values">
+      <div class="vcard v1 reveal"><div class="vicon">👀</div><h3>見守る</h3><p>温かく見守り、安全・安心を大切にします。</p></div>
+      <div class="vcard v2 reveal"><div class="vicon">🕰️</div><h3>急がせない</h3><p>一人ひとりのペースを大切にします。</p></div>
+      <div class="vcard v3 reveal"><div class="vicon">🌈</div><h3>比べない</h3><p>その子らしさを認め、尊重します。</p></div>
+      <div class="vcard v4 reveal"><div class="vicon">💗</div><h3>一人ひとりを大切に</h3><p>みんな違って、みんないい。</p></div>
+    </div>
+    <div class="note-band reveal">
+      学習塾や学童保育ではありません。
+      <small>子どもたちが安心して過ごせる「地域の居場所」です。教育委員会や市内の小・中学校にも活動の趣旨をお伝えして取り組んでいます。</small>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="section sky" id="activities">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">WHAT WE DO</span>
+      <h2>活動内容</h2>
+      <p>宿題をしたり、本を読んだり、ゲームをしたり、おしゃべりをしたり、工作をしたり…。自分らしく過ごせる時間を大切にします。</p>
+    </div>
+    <div class="act-top">
+      <div class="season summer reveal">
+        <span class="emo">☀️</span>
+        <h3>夏休みこどものひろば</h3>
+        <span class="days">14日間</span>
+      </div>
+      <div class="season winter reveal">
+        <span class="emo">⛄</span>
+        <h3>冬休みこどものひろば</h3>
+        <span class="days">1月5日〜1月14日（10日間）</span>
+      </div>
+    </div>
+    <div class="act-list">
+      <div class="act-item reveal"><span class="dot"></span>宿題や自主学習の見守り</div>
+      <div class="act-item reveal"><span class="dot"></span>読書や自由遊び</div>
+      <div class="act-item reveal"><span class="dot"></span>ボードゲーム・カードゲームでの交流</div>
+      <div class="act-item reveal"><span class="dot"></span>工作や、みんなでのおしゃべり</div>
+      <div class="act-item reveal"><span class="dot"></span>異年齢のふれあい・交流</div>
+      <div class="act-item reveal"><span class="dot"></span>地域ボランティアによる安心・安全な見守り</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section" id="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">WHO WE ARE</span>
+      <h2>運営する人</h2>
+      <div class="leaf-rule"><span></span>🍀<span></span></div>
+    </div>
+    <div class="grid g-team">
+      <div class="tcard reveal">
+        <div class="tface"><img src="oshioka.svg" alt="押岡代表の似顔絵イラスト" class="face-img"></div>
+        <div class="trole">代表（元教員）</div>
+        <h3>押岡 輝男</h3>
+        <p>事業全体の統括・企画・運営を担い、子ども・保護者の対応にあたります。一人ひとりに寄り添う居場所づくりをめざします。</p>
+      </div>
+      <div class="tcard reveal">
+        <div class="tface"><img src="kimura.svg" alt="事務局 木村さんの似顔絵イラスト" class="face-img"></div>
+        <div class="trole">事務局</div>
+        <h3>木村 靖子</h3>
+        <p>活動の企画・運営、会計、助成金申請、広報・協賛・募金、関係機関との連絡調整など事務全般を担当します。</p>
+      </div>
+      <div class="tcard reveal">
+        <div class="tface"><img src="volunteers.svg" alt="地域ボランティアの女性たちのイラスト" class="face-img"></div>
+        <div class="trole">地域ボランティア</div>
+        <h3>地域のみなさん</h3>
+        <p>地域のみなさんの協力で、子どもたちを温かく見守ります。できる人が、できる時に、できることを持ち寄ります。</p>
+      </div>
+    </div>
+    <p class="partners-lead">＼ 必要に応じて、こんな方々と協力しています ／</p>
+    <div class="partners">
+      <span class="pill reveal">兼任集落支援員</span>
+      <span class="pill reveal">地域ボランティア</span>
+      <span class="pill reveal">美唄市社会福祉協議会</span>
+      <span class="pill reveal">民生委員（第5方面協議会）</span>
+      <span class="pill reveal">主任児童委員</span>
+      <span class="pill reveal">その他協力者・関係機関</span>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="section support" id="support">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">SUPPORT US</span>
+      <h2>応援してください</h2>
+      <p>子どもたちの安心できる居場所を続けていくために、みなさまのお力をお借りしています。</p>
+    </div>
+
+    <div class="sup-grid">
+      <div class="panel donate reveal">
+        <h3>応援募金</h3>
+        <div class="amt"><span class="n">500</span><span class="u">円 / 1口</span></div>
+        <p style="color:var(--ink-soft);font-size:.94rem">いただいたご支援は、こんなことに大切に活用します。</p>
+        <ul class="use-list">
+          <li>会館の利用料</li>
+          <li>保険料</li>
+          <li>教材・文具</li>
+          <li>お茶などの消耗品</li>
+          <li>活動に必要な経費　など</li>
+        </ul>
+        <p style="margin-top:1rem;font-family:'Zen Maru Gothic';font-weight:700;color:var(--pink)">何口でもご協力いただけます。どうぞよろしくお願いいたします。</p>
+      </div>
+
+      <div class="panel reveal">
+        <h3>応援サポーター（登録制）</h3>
+        <p class="tagline">できる人が、できる時に、できることを♪</p>
+        <ul class="sup-ways">
+          <li><span class="hi">♥</span>応援募金（1口500円）</li>
+          <li><span class="hi">🤝</span>協賛企業・団体の紹介・協力</li>
+          <li><span class="hi">📮</span>チラシ配布・広報の協力</li>
+          <li><span class="hi">🙌</span>当日のお手伝い（見守り・準備など）</li>
+          <li><span class="hi">🎁</span>本・ゲーム・文具などの寄付</li>
+          <li><span class="hi">📣</span>活動の口コミ・情報発信</li>
+        </ul>
+        <p class="anyone">個人・団体・企業・地域住民など、どなたでもご参加いただけます！</p>
+      </div>
+    </div>
+
+    <div class="funding reveal">
+      <h3>財源のイメージ</h3>
+      <div class="eq">
+        <div class="fsrc"><div class="fi">🏢</div><small>社協助成金</small></div>
+        <span class="op">＋</span>
+        <div class="fsrc"><div class="fi">🌱</div><small>民間助成金</small></div>
+        <span class="op">＋</span>
+        <div class="fsrc"><div class="fi">💗</div><small>応援募金（個人）</small></div>
+        <span class="op">＋</span>
+        <div class="fsrc"><div class="fi">🏬</div><small>協賛金（企業・団体）</small></div>
+        <span class="op">＋</span>
+        <div class="fsrc"><div class="fi">🎁</div><small>寄付・物品提供</small></div>
+        <span class="op">＝</span>
+        <div class="fresult"><b>毎年続けられる<br>子どもの居場所</b><small>北福祉会館の利用促進にも</small></div>
+      </div>
+    </div>
+
+    <div class="sponsors reveal" id="sponsors">
+      <h3>協賛企業</h3>
+      <p class="thanks">こどものひろばを応援してくださっている皆さまです。心より感謝申し上げます。</p>
+      <div class="sp-grid">
+        <div class="sp gold"><span class="tier">ゴールド協賛</span><div class="nm">小野農園</div></div>
+        <div class="sp gold"><span class="tier">ゴールド協賛</span><div class="nm">伊賀商事有限会社</div></div>
+        <div class="sp silver"><span class="tier">シルバー協賛</span><div class="nm">（有）ヤマキ山本清商店</div></div>
+        <div class="sp silver"><span class="tier">シルバー協賛</span><div class="nm">（株）ユースフルシステム</div></div>
+      </div>
+      <p class="wanted">協賛企業・団体を募集しています。<a href="#contact">お問い合わせはこちら</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">CONTACT</span>
+      <h2>お問い合わせ</h2>
+      <p>ご参加のご相談も、応援のお申し出も、お気軽にどうぞ。</p>
+    </div>
+    <div class="cbox reveal">
+      <div class="office">事務局　北福祉会館こどものひろば</div>
+      <div class="cname">木村 靖子</div>
+      <div class="cmeans">
+        <a href="tel:09095293714">📞 090-9529-3714</a>
+        <a class="mail" href="mailto:yakosadayo@gmail.com">✉️ yakosadayo@gmail.com</a>
+      </div>
+    </div>
+    <p class="approach">私たちが大切にすること　🛡 安全・安心を最優先　／　🌈 子ども一人ひとりを尊重　／　🤝 地域で支え合い、つながりを広げる　／　📈 活動を記録し、続けて発展させる</p>
+  </div>
+</section>
+
+<figure class="nanohana">
+  <img src="nanohana.jpg" alt="青空の下に広がる菜の花畑">
+  <figcaption>子どもたちの笑顔があふれる地域へ</figcaption>
+</figure>
+
+<footer>
+  <div class="fbrand">北福祉会館 こどものひろば</div>
+  <div class="fmeta">
+    <b>北福祉会館運営協議会</b> 自主事業　｜　北海道美唄市<br>
+    夏休み・冬休み 子どもたちの安心できる居場所　🌱
+  </div>
+  <div class="credit">
+    <img src="mirai-climb-logo.png" alt="未来クライム MIRAI CLIMB">
+    <p>このホームページは、未来クライムの講習会で作成いたしました。</p>
+  </div>
+</footer>
+
+<script>
+  // sticky nav shadow
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 12));
+
+  // mobile menu
+  const btn = document.getElementById('menuBtn');
+  const links = document.getElementById('navLinks');
+  btn.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  links.addEventListener('click', e => {
+    if (e.target.tagName === 'A') { links.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
+  });
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.14 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 5) * 0.06 + 's';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
